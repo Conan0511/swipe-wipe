@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Swipe Wipe",
+    "slug": "swipe-wipe",
+    "scheme": "swipe-wipe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0D12",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.conan0511.swipewipe"
+    },
+    "android": {
+      "package": "com.conan0511.swipewipe",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0D12",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Swipe Wipe to access your photos so you can swipe to keep or clean them up.",
+          "savePhotosPermission": "Allow Swipe Wipe to update photo favorites.",
+          "granularPermissions": ["photo", "video"]
+        }
+      ],
+      "expo-image",
+      "expo-video"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
