@@ -27,6 +27,17 @@ npx expo start --go
 
 ---
 
+## Install as a Standalone App on iPhone 11 (No Mac Required)
+
+This repository includes a GitHub Actions workflow ([`.github/workflows/build-ios-ipa.yml`](.github/workflows/build-ios-ipa.yml)) that compiles a standalone, offline **`SwipeWipe.ipa`** for free using GitHub's macOS runner:
+
+1. Push to `main` (or trigger **Build Standalone iOS IPA** in the GitHub **Actions** tab).
+2. Download **`SwipeWipe.ipa`** from the **Releases** page (`latest-ios`) or the Actions workflow artifact.
+3. Install **SideStore** on your iPhone 11 (one-time USB setup from Linux — a spare free Apple ID is recommended for signing).
+4. Open **`SwipeWipe.ipa`** inside SideStore on your iPhone to install **Swipe Wipe** onto your Home Screen.
+
+---
+
 ## Privacy & Security
 
 - **100% on-device:** No backend, no cloud uploads, no analytics.
