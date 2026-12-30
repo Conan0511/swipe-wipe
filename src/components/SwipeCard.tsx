@@ -44,7 +44,6 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function Sw
   ref
 ) {
   const [contentFit, setContentFit] = useState<'cover' | 'contain'>('cover');
-  const [playingVideo, setPlayingVideo] = useState(false);
 
   const translateX = useSharedValue(0);
   const translateY = useSharedValue(0);
@@ -70,7 +69,6 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function Sw
     (direction: 'left' | 'right') => {
       if (isDismissing.value) return;
       isDismissing.value = true;
-      setPlayingVideo(false);
       const targetX = direction === 'left' ? -OFFSCREEN_X : OFFSCREEN_X;
       dragProgress.value = withTiming(1, { duration: 220 });
       translateX.value = withTiming(targetX, { duration: 220 }, (finished) => {
@@ -222,8 +220,15 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function Sw
         cachePolicy="memory-disk"
       />
 
-      {isTop && playingVideo && isVideo ? (
-        <VideoPreview assetId={item.id} onClose={() => setPlayingVideo(false)} />
+      {isTop && isVideo ? (
+        <VideoPreview
+          assetId={item.id}
+          durationHint={item.duration}
+          contentFit={contentFit}
+          onToggleContentFit={() =>
+            setContentFit((prev) => (prev === 'cover' ? 'contain' : 'cover'))
+          }
+        />
       ) : null}
 
       {isTop ? (
@@ -233,45 +238,32 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function Sw
         />
       ) : null}
 
-      {/* Top row: Media badge + Fit toggle */}
-      {!playingVideo ? (
-        <View style={styles.topOverlay}>
-          {badge ? (
-            <View style={styles.badgePill}>
-              <Text style={styles.badgeText}>{badge}</Text>
-            </View>
-          ) : (
-            <View />
-          )}
+      {/* Top row: Media badge + Fit toggle (VideoPreview renders its own top-right controls) */}
+      <View style={styles.topOverlay} pointerEvents="box-none">
+        {badge ? (
+          <View style={styles.badgePill}>
+            <Text style={styles.badgeText}>{badge}</Text>
+          </View>
+        ) : (
+          <View />
+        )}
 
-          {isTop ? (
-            <Pressable
-              onPress={() =>
-                setContentFit((prev) => (prev === 'cover' ? 'contain' : 'cover'))
-              }
-              style={styles.circleAction}
-              accessibilityLabel="Toggle photo fit or fill"
-            >
-              <Ionicons
-                name={contentFit === 'cover' ? 'contract-outline' : 'expand-outline'}
-                size={17}
-                color={Colors.text}
-              />
-            </Pressable>
-          ) : null}
-        </View>
-      ) : null}
-
-      {/* Video play button */}
-      {isTop && isVideo && !playingVideo ? (
-        <Pressable
-          onPress={() => setPlayingVideo(true)}
-          style={styles.playOverlayButton}
-          accessibilityLabel="Play video preview"
-        >
-          <Ionicons name="play" size={30} color="#FFFFFF" style={{ marginLeft: 3 }} />
-        </Pressable>
-      ) : null}
+        {isTop && !isVideo ? (
+          <Pressable
+            onPress={() =>
+              setContentFit((prev) => (prev === 'cover' ? 'contain' : 'cover'))
+            }
+            style={styles.circleAction}
+            accessibilityLabel="Toggle photo fit or fill"
+          >
+            <Ionicons
+              name={contentFit === 'cover' ? 'contract-outline' : 'expand-outline'}
+              size={17}
+              color={Colors.text}
+            />
+          </Pressable>
+        ) : null}
+      </View>
 
       {/* Swipe stamps */}
       {isTop ? (
@@ -377,19 +369,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(11, 13, 18, 0.72)',
     borderWidth: 1,
     borderColor: Colors.borderStrong,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  playOverlayButton: {
-    position: 'absolute',
-    alignSelf: 'center',
-    top: '44%',
-    width: 66,
-    height: 66,
-    borderRadius: 33,
-    backgroundColor: 'rgba(11, 13, 18, 0.72)',
-    borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.38)',
     alignItems: 'center',
     justifyContent: 'center',
   },

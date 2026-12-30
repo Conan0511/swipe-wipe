@@ -124,8 +124,3 @@ export async function toggleAssetFavorite(id: string, nextValue: boolean): Promi
   const asset = new Asset(id);
   await asset.setFavorite(nextValue);
 }
-
-export async function resolveAssetUri(id: string): Promise<string> {
-  const asset = new Asset(id);
-  return asset.getUri();
-}
